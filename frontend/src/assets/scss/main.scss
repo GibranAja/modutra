@@ -1,0 +1,409 @@
+// =====================================================
+// MODUTRA - Global Styles
+// Base styles, utilities, and CSS reset
+// =====================================================
+
+@use 'variables' as *;
+
+// -----------------------------------------------------
+// CSS RESET & BASE
+// -----------------------------------------------------
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: $font-primary;
+  font-size: $font-size-base;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-normal;
+  color: $gray-800;
+  background-color: $ivory-white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+// -----------------------------------------------------
+// TYPOGRAPHY
+// -----------------------------------------------------
+
+// Headings use Bitter (25% of typography)
+h1, h2, h3, h4, h5, h6,
+.heading {
+  font-family: $font-heading;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $primary;
+  margin-bottom: $spacing-4;
+}
+
+h1, .h1 {
+  font-size: $font-size-4xl;
+  letter-spacing: $letter-spacing-tight;
+}
+
+h2, .h2 {
+  font-size: $font-size-3xl;
+}
+
+h3, .h3 {
+  font-size: $font-size-2xl;
+}
+
+h4, .h4 {
+  font-size: $font-size-xl;
+}
+
+h5, .h5 {
+  font-size: $font-size-lg;
+}
+
+h6, .h6 {
+  font-size: $font-size-base;
+  font-weight: $font-weight-bold;
+}
+
+// Body text uses Montserrat (75% of typography)
+p {
+  margin-bottom: $spacing-4;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+a {
+  color: $primary;
+  text-decoration: none;
+  transition: color $transition-fast $ease-out;
+
+  &:hover {
+    color: $accent;
+  }
+}
+
+strong, b {
+  font-weight: $font-weight-semibold;
+}
+
+small {
+  font-size: $font-size-sm;
+}
+
+// Text emphasis classes (uses Bitter)
+.text-emphasis {
+  font-family: $font-heading;
+}
+
+.text-muted {
+  color: $gray-500;
+}
+
+.text-primary {
+  color: $primary;
+}
+
+.text-accent {
+  color: $accent;
+}
+
+.text-success {
+  color: $success;
+}
+
+.text-danger {
+  color: $danger;
+}
+
+.text-warning {
+  color: $warning;
+}
+
+// -----------------------------------------------------
+// FOCUS STATES (Accessibility)
+// -----------------------------------------------------
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: $focus-ring;
+}
+
+// -----------------------------------------------------
+// LISTS
+// -----------------------------------------------------
+
+ul, ol {
+  list-style: none;
+}
+
+// -----------------------------------------------------
+// IMAGES & MEDIA
+// -----------------------------------------------------
+
+img, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+// -----------------------------------------------------
+// FORM ELEMENTS
+// -----------------------------------------------------
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+// -----------------------------------------------------
+// UTILITY CLASSES
+// -----------------------------------------------------
+
+// Display
+.hidden { display: none !important; }
+.block { display: block; }
+.inline-block { display: inline-block; }
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.grid { display: grid; }
+
+// Flexbox
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-end { justify-content: flex-end; }
+.gap-1 { gap: $spacing-1; }
+.gap-2 { gap: $spacing-2; }
+.gap-3 { gap: $spacing-3; }
+.gap-4 { gap: $spacing-4; }
+.gap-6 { gap: $spacing-6; }
+.gap-8 { gap: $spacing-8; }
+.flex-1 { flex: 1; }
+.flex-shrink-0 { flex-shrink: 0; }
+
+// Text alignment
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+// Font weights
+.font-light { font-weight: $font-weight-light; }
+.font-normal { font-weight: $font-weight-regular; }
+.font-medium { font-weight: $font-weight-medium; }
+.font-semibold { font-weight: $font-weight-semibold; }
+.font-bold { font-weight: $font-weight-bold; }
+
+// Font sizes
+.text-xs { font-size: $font-size-xs; }
+.text-sm { font-size: $font-size-sm; }
+.text-base { font-size: $font-size-base; }
+.text-lg { font-size: $font-size-lg; }
+.text-xl { font-size: $font-size-xl; }
+.text-2xl { font-size: $font-size-2xl; }
+.text-3xl { font-size: $font-size-3xl; }
+
+// Width & Height
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+.min-h-screen { min-height: 100vh; }
+
+// Overflow
+.overflow-hidden { overflow: hidden; }
+.overflow-auto { overflow: auto; }
+.overflow-y-auto { overflow-y: auto; }
+
+// Spacing helpers
+.mt-auto { margin-top: auto; }
+.ml-auto { margin-left: auto; }
+.mr-auto { margin-right: auto; }
+
+// Positioning
+.relative { position: relative; }
+.absolute { position: absolute; }
+.fixed { position: fixed; }
+.sticky { position: sticky; }
+
+// Border radius
+.rounded { border-radius: $radius-md; }
+.rounded-lg { border-radius: $radius-lg; }
+.rounded-xl { border-radius: $radius-xl; }
+.rounded-full { border-radius: $radius-full; }
+
+// Shadows
+.shadow { box-shadow: $shadow-md; }
+.shadow-lg { box-shadow: $shadow-lg; }
+
+// Cursors
+.cursor-pointer { cursor: pointer; }
+.cursor-not-allowed { cursor: not-allowed; }
+
+// Opacity
+.opacity-0 { opacity: 0; }
+.opacity-50 { opacity: 0.5; }
+.opacity-100 { opacity: 1; }
+
+// Transitions
+.transition {
+  transition: all $transition-base $ease-out;
+}
+
+.transition-colors {
+  transition: color $transition-fast $ease-out,
+              background-color $transition-fast $ease-out,
+              border-color $transition-fast $ease-out;
+}
+
+.transition-transform {
+  transition: transform $transition-base $ease-out;
+}
+
+// Animations
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-in {
+  animation: fadeIn $transition-base $ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp $transition-slow $ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn $transition-base $ease-spring forwards;
+}
+
+.animate-pulse {
+  animation: pulse 2s $ease-in-out infinite;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+// Stagger animations for lists (UX: Serial Position Effect)
+@for $i from 1 through 10 {
+  .stagger-#{$i} {
+    animation-delay: #{$i * 50}ms;
+  }
+}
+
+// -----------------------------------------------------
+// SCROLLBAR STYLING
+// -----------------------------------------------------
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $gray-100;
+  border-radius: $radius-full;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $gray-300;
+  border-radius: $radius-full;
+
+  &:hover {
+    background: $gray-400;
+  }
+}
+
+// -----------------------------------------------------
+// SELECTION
+// -----------------------------------------------------
+
+::selection {
+  background-color: rgba($accent, 0.2);
+  color: $primary;
+}
+
+// -----------------------------------------------------
+// PRINT STYLES
+// -----------------------------------------------------
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
